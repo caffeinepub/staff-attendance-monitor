@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('/assets/fonts/CabinetGrotesk-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sora';
+  src: url('/assets/fonts/Sora-Variable.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Slate-dark background system */
+    --background: 0.13 0.012 250;
+    --foreground: 0.94 0.008 240;
+    --card: 0.18 0.014 248;
+    --card-foreground: 0.94 0.008 240;
+    --popover: 0.2 0.015 248;
+    --popover-foreground: 0.94 0.008 240;
+
+    /* Teal primary */
+    --primary: 0.72 0.16 196;
+    --primary-foreground: 0.08 0.02 250;
+
+    --secondary: 0.24 0.018 248;
+    --secondary-foreground: 0.82 0.01 240;
+
+    --muted: 0.22 0.015 248;
+    --muted-foreground: 0.55 0.012 240;
+
+    --accent: 0.26 0.02 248;
+    --accent-foreground: 0.92 0.008 240;
+
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.28 0.018 250;
+    --input: 0.25 0.016 250;
+    --ring: 0.72 0.16 196;
+
+    /* Punch-in green */
+    --punch-in: 0.70 0.18 155;
+    --punch-in-foreground: 0.08 0.02 150;
+    /* Punch-out orange-red */
+    --punch-out: 0.65 0.20 28;
+    --punch-out-foreground: 0.98 0 0;
+
+    --chart-1: 0.72 0.16 196;
+    --chart-2: 0.70 0.18 155;
+    --chart-3: 0.65 0.20 28;
+    --chart-4: 0.68 0.20 300;
+    --chart-5: 0.75 0.14 60;
+
+    --sidebar: 0.16 0.013 248;
+    --sidebar-foreground: 0.94 0.008 240;
+    --sidebar-primary: 0.72 0.16 196;
+    --sidebar-primary-foreground: 0.08 0.02 250;
+    --sidebar-accent: 0.22 0.015 248;
+    --sidebar-accent-foreground: 0.94 0.008 240;
+    --sidebar-border: 0.28 0.018 250;
+    --sidebar-ring: 0.72 0.16 196;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Sora', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cabinet Grotesk', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .text-punch-in { color: oklch(var(--punch-in)); }
+  .text-punch-out { color: oklch(var(--punch-out)); }
+  .bg-punch-in { background-color: oklch(var(--punch-in)); }
+  .bg-punch-out { background-color: oklch(var(--punch-out)); }
+  .border-punch-in { border-color: oklch(var(--punch-in)); }
+  .border-punch-out { border-color: oklch(var(--punch-out)); }
+
+  .camera-scan::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 40%,
+      oklch(0.72 0.16 196 / 0.08) 50%,
+      transparent 60%
+    );
+    animation: scan 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(-60%); }
+    100% { transform: translateY(60%); }
+  }
+
+  .glass-card {
+    background: oklch(0.18 0.014 248 / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.28 0.018 250 / 0.6);
+  }
+}
